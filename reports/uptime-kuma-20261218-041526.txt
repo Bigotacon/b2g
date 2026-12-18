@@ -1,0 +1,8 @@
+=== Repository preflight ===
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+From https://github.com/Bigotacon/homelab-gitops
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+BLOCKED: Uptime Kuma already tracked
+Batch exit code: 1
