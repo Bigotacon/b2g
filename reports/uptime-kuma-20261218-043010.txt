@@ -1,0 +1,45 @@
+=== Repository preflight ===
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+From https://github.com/Bigotacon/homelab-gitops
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+=== Inspect existing installation ===
+Image: louislam/uptime-kuma:2.5.13
+Status: running
+Switched to a new branch 'feat/uptime-kuma-20261218-043010'
+=== Generate repository files ===
+PASS: Compose generated
+PASS: Environment example generated
+PASS: README generated
+Storage type: bind
+PASS: Existing storage referenced
+=== Validate Compose ===
+PASS: Persistent storage matches existing container
+PASS: Compose configuration validated
+=== Verify running container ===
+healthy
+Compose project: uptime-kuma
+Compose service: uptime-kuma
+=== Create feature PR ===
+[feat/uptime-kuma-20261218-043010 fed74d3] feat: onboard Uptime Kuma
+ 3 files changed, 63 insertions(+)
+ create mode 100644 docker/uptime-kuma/.env.example
+ create mode 100644 docker/uptime-kuma/README.md
+ create mode 100644 docker/uptime-kuma/docker-compose.yml
+remote: 
+remote: Create a pull request for 'feat/uptime-kuma-20261218-043010' on GitHub by visiting:        
+remote:      https://github.com/Bigotacon/homelab-gitops/pull/new/feat/uptime-kuma-20261218-043010        
+remote: 
+To https://github.com/Bigotacon/homelab-gitops.git
+ * [new branch]      feat/uptime-kuma-20261218-043010 -> feat/uptime-kuma-20261218-043010
+branch 'feat/uptime-kuma-20261218-043010' set up to track 'origin/feat/uptime-kuma-20261218-043010'.
+https://github.com/Bigotacon/homelab-gitops/pull/42
+=== GitHub CI ===
+no checks reported on the 'feat/uptime-kuma-20261218-043010' branch
+WARN: Review PR checks
+=== Final runtime verification ===
+healthy
+PASS: No container changes performed
+=== B2G finished ===
+Batch exit code: 0
