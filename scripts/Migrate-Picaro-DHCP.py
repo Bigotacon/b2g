@@ -541,9 +541,7 @@ def firewall():
     nets=[x["Subnet"] for x in n["IPAM"]["Config"] if ip.ip_network(x["Subnet"]).version==4]
     check(len(nets)==1 and re.fullmatch(r"[a-zA-Z0-9_.-]+",b) and P.Path("/sys/class/net",b).exists(),"Unexpected Traefik bridge")
     line='include "/etc/nftables.d/picaro-adguard.nft"'
-    content=f"""table inet picaro_adguard
-flush table inet picaro_adguard
-table inet picaro_adguard {{
+    content=f"""table inet picaro_adguard {{
  chain input {{
   type filter hook input priority -15; policy accept;
   iifname "lo" ip daddr {OPS} accept
@@ -570,7 +568,10 @@ table inet picaro_adguard {{
         run("nft","-f",inc)
         if line not in main.read_text():
             with main.open("a") as f: f.write("\n"+line+"\n")
-        run("nft","-c","-f",main)
+        # The included file was syntax-checked and loaded above. Do not
+        # re-apply the whole nftables.conf while the table is live: that can
+        # attempt to recreate its chains. The include is loaded on next boot.
+        check(line in main.read_text(),"nftables include was not persisted")
     except Exception:
         firewall_remove()
         raise
