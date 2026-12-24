@@ -1,0 +1,30 @@
+Infrastructure startup audit: g3
+UTC: 2026-12-24T16:14:01Z
+PASS: sudo systemctl enable --now docker
+PASS: sudo systemctl enable --now tailscaled
+PASS: sudo systemctl enable --now systemd-resolved
+PASS: sudo docker update --restart=always adguard-home
+/adguard-home running always
+PASS: sudo docker update --restart=always traefik
+/traefik running always
+PASS: sudo docker update --restart=always arcane
+/arcane running always
+PASS: sudo docker update --restart=always beszel
+/beszel running always
+PASS: sudo docker update --restart=always beszel-agent
+/beszel-agent running always
+SKIP: uptime-kuma absent
+SKIP: adguardhome-sync absent
+SKIP: adguard-home-sync absent
+PASS: internal DNS 192.168.1.172
+PASS: external DNS 192.168.1.172
+PASS: internal DNS 192.168.1.187
+PASS: external DNS 192.168.1.187
+PASS: sudo tailscale set --accept-dns=false
+PASS: sudo resolvectl dns enp3s0 192.168.1.187 192.168.1.172
+PASS: sudo resolvectl flush-caches
+PASS: timeout 15 resolvectl query beszel.picaro-house.duckdns.org
+PASS: timeout 15 resolvectl query google.com
+Host DNS runtime only; persistent Netplan not modified.
+DHCP, media and reboot not modified or tested.
+Result: PASS
