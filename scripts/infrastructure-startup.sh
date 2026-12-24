@@ -17,7 +17,7 @@ say "UTC: $(date -u +%FT%TZ)"
 for unit in docker tailscaled systemd-resolved; do
  check sudo systemctl enable --now "$unit"
 done
-for c in adguard-home traefik arcane beszel beszel-agent uptime-kuma adguardhome-sync adguard-home-sync; do
+for c in adguard-home traefik arcane arcane-agent beszel beszel-agent uptime-kuma adguardhome-sync adguard-home-sync; do
  if sudo docker inspect "$c" >/dev/null 2>&1; then
   check sudo docker update --restart=always "$c"
   if [[ $(sudo docker inspect -f '{{.State.Running}}' "$c") != true ]]; then
